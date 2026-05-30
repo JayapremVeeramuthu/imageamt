@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: 250 250 252;
+  --bg-2: 244 244 249;
+  --fg: 15 23 42;
+  --muted: 100 116 139;
+  --card: 255 255 255;
+  --border: 226 232 240;
+  --primary: 99 102 241;
+  --primary-2: 139 92 246;
+  --accent: 236 72 153;
+  --success: 16 185 129;
+  --warning: 245 158 11;
+  --danger: 239 68 68;
+}
+
+.dark {
+  --bg: 7 10 21;
+  --bg-2: 12 17 33;
+  --fg: 241 245 249;
+  --muted: 148 163 184;
+  --card: 17 24 39;
+  --border: 30 41 59;
+  --primary: 129 140 248;
+  --primary-2: 167 139 250;
+  --accent: 244 114 182;
+  --success: 52 211 153;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg-2));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--muted));
+}
+
+/* Animated gradient background */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--border) / 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border) / 0.4) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-aurora {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgb(var(--primary) / 0.18), transparent 60%),
+    radial-gradient(1000px 500px at 90% 10%, rgb(var(--accent) / 0.14), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgb(var(--primary-2) / 0.14), transparent 60%);
+}
+
+.glass {
+  background: rgb(var(--card) / 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(var(--border));
+}
+
+.shimmer {
+  background: linear-gradient(
+    110deg,
+    rgb(var(--card)) 8%,
+    rgb(var(--bg-2)) 18%,
+    rgb(var(--card)) 33%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position-x: -200%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.float { animation: float 4s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgb(var(--primary));
+  animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
